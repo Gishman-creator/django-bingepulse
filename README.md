@@ -1,6 +1,6 @@
 # BingePulse
 
-BingePulse is a full-stack web application built for tracking anime seasons, TV series, and upcoming movie releases without missing air dates or getting lost in monolithic multi-episode anime seasons.
+BingePulse is a full-stack web application built for tracking anime seasons, TV series, and upcoming movie releases without missing air dates.
 
 ---
 
