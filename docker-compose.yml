@@ -1,0 +1,73 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: bingepulse_postgres
+    restart: always
+    environment:
+      POSTGRES_DB: bingepulse_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgrespassword
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d bingepulse_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: bingepulse_backend
+    restart: always
+    command: >
+      sh -c "python manage.py migrate &&
+             python manage.py runserver 0.0.0.0:8000"
+    volumes:
+      - ./backend:/app
+    ports:
+      - "8000:8000"
+    environment:
+      SECRET_KEY: "django-insecure-bingepulse-docker-production-key"
+      DEBUG: "True"
+      ALLOWED_HOSTS: "*"
+      POSTGRES_DB: bingepulse_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgrespassword
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      USE_POSTGRES: "True"
+      GOOGLE_CLIENT_ID: "683239593836-vmfpft7q7646jkeuv1pqagt9el6vhnil.apps.googleusercontent.com"
+      TMDB_API_KEY: "d26f91e4c5b7737709ba79b5540e4a0f"
+      MDBLIST_API_KEY: "bav65rvhrziag6xgfr9ctbwxd"
+      TVMAZE_API_KEY: "y1SQRy3UooATVhkQAB81q2NFq-rmfJwn"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: bingepulse_frontend
+    restart: always
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.next
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: "http://localhost:8000/api"
+      NEXT_PUBLIC_SHOW_TMDB_ID: "true"
+      NEXT_PUBLIC_GOOGLE_CLIENT_ID: "683239593836-vmfpft7q7646jkeuv1pqagt9el6vhnil.apps.googleusercontent.com"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
