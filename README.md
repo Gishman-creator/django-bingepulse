@@ -6,7 +6,7 @@ BingePulse is a full-stack web application built for tracking anime seasons, TV 
 
 ## Why BingePulse Was Created
 
-Many popular media tracking platforms (such as Trakt VIP or TV Time premium) require paid monthly or yearly subscriptions to access features like release radar alerts, custom season views, and multi-source rating aggregations. BingePulse was developed as a custom, self-hosted, and 100% free solution to track media libraries without paying for external subscription services.
+Many popular watchlist tracking platforms (such as Trakt VIP or TV Time premium) require paid monthly or yearly subscriptions to access features like release radar alerts, custom season views, and multi-source rating aggregations. BingePulse was developed as a custom, self-hosted, and 100% free solution to track media libraries without paying for external subscription services.
 
 Key goals of BingePulse:
 1. **Up Next Queue**: Instant access to released movies and freshly aired show/anime episodes ready to binge.

@@ -145,7 +145,7 @@ SIMPLE_JWT = {
 # drf-spectacular Settings (Auto-updating Swagger UI)
 SPECTACULAR_SETTINGS = {
     "TITLE": "BingePulse REST API",
-    "DESCRIPTION": "Auto-updated API documentation for BingePulse media tracking, watch state, notifications, and Google OAuth.",
+    "DESCRIPTION": "Auto-updated API documentation for BingePulse watchlist tracking, watch state, notifications, and Google OAuth.",
     "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
     "ENUM_NAME_OVERRIDES": {
