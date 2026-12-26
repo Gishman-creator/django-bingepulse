@@ -32,8 +32,10 @@ services:
       - ./backend:/app
     ports:
       - "8000:8000"
+    # Secret keys come from this file, which is never committed.
+    env_file:
+      - ./backend/.env
     environment:
-      SECRET_KEY: "django-insecure-bingepulse-docker-production-key"
       DEBUG: "True"
       ALLOWED_HOSTS: "*"
       POSTGRES_DB: bingepulse_db
@@ -43,9 +45,6 @@ services:
       POSTGRES_PORT: "5432"
       USE_POSTGRES: "True"
       GOOGLE_CLIENT_ID: "683239593836-vmfpft7q7646jkeuv1pqagt9el6vhnil.apps.googleusercontent.com"
-      TMDB_API_KEY: "d26f91e4c5b7737709ba79b5540e4a0f"
-      MDBLIST_API_KEY: "bav65rvhrziag6xgfr9ctbwxd"
-      TVMAZE_API_KEY: "y1SQRy3UooATVhkQAB81q2NFq-rmfJwn"
     depends_on:
       postgres:
         condition: service_healthy

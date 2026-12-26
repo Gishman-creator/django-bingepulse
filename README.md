@@ -168,8 +168,9 @@ docker-compose down
 ## Environment Variables
 
 ### Backend (`backend/.env`)
+Copy `backend/.env.example` to `backend/.env` and fill in your own values. Docker and Django both read it. Never commit it.
 ```ini
-SECRET_KEY="django-insecure-bingepulse-secret-key"
+SECRET_KEY="your-django-secret-key"
 DEBUG="True"
 ALLOWED_HOSTS="localhost,127.0.0.1,*"
 
